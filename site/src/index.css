@@ -117,3 +117,184 @@
   pointer-events: none;
   position: absolute;
 }
+
+/* =====================================================================
+   OUR LITTLE UNIVERSE — VINTAGE FILM DIARY STYLES (SCOPED)
+   Does not alter any existing 3-month anniversary classes above.
+   ===================================================================== */
+
+.universe-theme {
+  background-color: #F3EBDD;
+  color: #28221F;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  position: relative;
+}
+
+.universe-paper-bg {
+  background-color: #F3EBDD;
+  background-image:
+    radial-gradient(rgba(121, 88, 71, 0.08) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(217, 198, 170, 0.35) 0.8px, transparent 0.8px),
+    linear-gradient(180deg, rgba(251, 247, 240, 0.55) 0%, rgba(243, 235, 221, 0) 35%, rgba(217, 198, 170, 0.16) 100%);
+  background-size: 26px 26px, 42px 42px, 100% 100%;
+  background-position: 0 0, 13px 13px, 0 0;
+}
+
+/* Subtle vintage film grain overlay */
+.film-grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Scrapbook tape variants for Vintage Film Diary */
+.diary-tape-sand {
+  background: rgba(217, 198, 170, 0.68);
+  backdrop-filter: blur(2px);
+  border-left: 1.5px dashed rgba(121, 88, 71, 0.28);
+  border-right: 1.5px dashed rgba(121, 88, 71, 0.28);
+  box-shadow: 0 1px 4px rgba(40, 34, 31, 0.08);
+}
+
+.diary-tape-blush {
+  background: rgba(235, 208, 211, 0.72);
+  backdrop-filter: blur(2px);
+  border-left: 1.5px dashed rgba(109, 48, 56, 0.22);
+  border-right: 1.5px dashed rgba(109, 48, 56, 0.22);
+  box-shadow: 0 1px 4px rgba(40, 34, 31, 0.07);
+}
+
+.diary-tape-wine {
+  background: rgba(109, 48, 56, 0.16);
+  backdrop-filter: blur(2px);
+  border-left: 1.5px dashed rgba(109, 48, 56, 0.3);
+  border-right: 1.5px dashed rgba(109, 48, 56, 0.3);
+  box-shadow: 0 1px 4px rgba(40, 34, 31, 0.06);
+}
+
+/* Diary Polaroid shadow */
+.diary-polaroid {
+  background: #FBF9F5;
+  box-shadow:
+    0 2px 6px rgba(40, 34, 31, 0.06),
+    0 12px 28px -8px rgba(40, 34, 31, 0.14);
+}
+
+.diary-polaroid:hover {
+  box-shadow:
+    0 4px 10px rgba(40, 34, 31, 0.08),
+    0 20px 42px -12px rgba(40, 34, 31, 0.22);
+}
+
+/* Note card texture */
+.diary-note-card {
+  background: #FBF7F0;
+  border: 1px solid rgba(121, 88, 71, 0.18);
+  box-shadow:
+    0 1px 2px rgba(40, 34, 31, 0.04),
+    0 8px 20px -10px rgba(40, 34, 31, 0.12);
+}
+
+/* Vintage torn-paper horizontal divider */
+.torn-divider {
+  position: relative;
+  height: 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='16' viewBox='0 0 64 16'%3E%3Cpath d='M0 8 L6 5 L12 10 L19 6 L26 11 L33 5 L40 9 L47 4 L55 10 L64 8' fill='none' stroke='%23D9C6AA' stroke-width='1.5' stroke-opacity='0.85'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* Film-strip sprocket border */
+.film-strip-track {
+  background: #28221F;
+  position: relative;
+  padding: 1.5rem 0.75rem;
+}
+
+.film-strip-holes {
+  height: 12px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 10px,
+    #F3EBDD 10px,
+    #F3EBDD 24px,
+    transparent 24px,
+    transparent 38px
+  );
+  opacity: 0.85;
+  border-radius: 2px;
+}
+
+/* Vintage rubber date stamp */
+.date-stamp {
+  border: 1.5px solid rgba(109, 48, 56, 0.55);
+  color: #6D3038;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 0 2px rgba(243, 235, 221, 0.7), inset 0 0 0 3px rgba(109, 48, 56, 0.18);
+}
+
+/* Soft floating dust particles */
+@keyframes dustDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translate3d(10px, -18px, 0);
+    opacity: 0.42;
+  }
+}
+
+.dust-particle {
+  animation: dustDrift 10s ease-in-out infinite;
+}
+
+/* Accessible subtle transitions */
+.universe-focus:focus-visible {
+  outline: 2px solid #6D3038;
+  outline-offset: 3px;
+}
+
+@keyframes universeFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-universe-fade {
+  animation: universeFadeIn 0.45s ease-out both;
+}
+
+/* Respect reduced motion preferences everywhere */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .dust-particle,
+  .animate-universe-fade,
+  .animate-float,
+  .animate-float-slow,
+  .animate-heartbeat,
+  .animate-bounce,
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
+  }
+  .universe-theme *,
+  .universe-theme *::before,
+  .universe-theme *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

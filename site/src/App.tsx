@@ -1,94 +1,45 @@
-import React, { useState } from 'react';
-import { ALL_PHOTOS } from './data/memories';
-import { PhotoMemory } from './types';
-import { LoadingScreen } from './components/LoadingScreen';
-import { HeartCursor } from './components/HeartCursor';
-import { AudioPlayer } from './components/AudioPlayer';
-import { BackToTop } from './components/BackToTop';
-import { Lightbox } from './components/Lightbox';
-import { HeroSection } from './sections/HeroSection';
-import { StorySection } from './sections/StorySection';
-import { GallerySection } from './sections/GallerySection';
-import { LetterSection } from './sections/LetterSection';
-import { LittleThingsSection } from './sections/LittleThingsSection';
-import { EnvelopeSection } from './sections/EnvelopeSection';
-import { ForeverSection } from './sections/ForeverSection';
+import React, { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
+import { EnvelopeIntroPage } from './pages/EnvelopeIntroPage';
+import { HomePage } from './pages/HomePage';
+import { OurStoryPage } from './pages/OurStoryPage';
+import { MemoryWallPage } from './pages/MemoryWallPage';
+import { ThingsILovePage } from './pages/ThingsILovePage';
+import { LettersPage } from './pages/LettersPage';
+import { AnniversaryArchivePage } from './pages/AnniversaryArchivePage';
+import { ThreeMonthPage } from './pages/ThreeMonthPage';
+import { FourMonthPage } from './pages/FourMonthPage';
+
+const ScrollToTopOnRouteChange: React.FC = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+};
 
 export const App: React.FC = () => {
-  const [isLoading, setIsLoading] = useState(true);
-  const [activePhoto, setActivePhoto] = useState<PhotoMemory | null>(null);
-
-  const handleOpenSurprise = () => {
-    const storyElem = document.getElementById('our-story');
-    if (storyElem) {
-      storyElem.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handlePhotoSrcClick = (src: string) => {
-    const found = ALL_PHOTOS.find((p) => p.src === src);
-    if (found) {
-      setActivePhoto(found);
-    } else {
-      // Create fallback PhotoMemory for lightbox
-      setActivePhoto({
-        id: 'lightbox-temp',
-        src,
-        title: 'Us ♡',
-        caption: 'A precious moment of us',
-      });
-    }
-  };
-
   return (
-    <div className="relative min-h-screen bg-paper font-sans selection:bg-[#F6DDE3] selection:text-[#783F50]">
-      {/* 1. Loading Screen */}
-      {isLoading && <LoadingScreen onLoaded={() => setIsLoading(false)} />}
-
-      {/* 2. Delicate Heart Cursor on Desktop */}
-      <HeartCursor />
-
-      {/* 3. Floating Romantic Audio Player */}
-      <AudioPlayer />
-
-      {/* 4. Back To Top Button */}
-      <BackToTop />
-
-      {/* 5. Main Sections */}
-      <main className="relative z-10">
-        {/* Section 1: The First Impression */}
-        <HeroSection onOpenSurprise={handleOpenSurprise} />
-
-        {/* Section 2: Our Story */}
-        <StorySection onPhotoClick={handlePhotoSrcClick} />
-
-        {/* Section 3: Our First Three Months (Interactive Scrapbook Gallery) */}
-        <GallerySection
-          photos={ALL_PHOTOS}
-          onPhotoClick={(photo) => setActivePhoto(photo)}
-        />
-
-        {/* Section 4: A Letter for My Girl */}
-        <LetterSection onPhotoClick={handlePhotoSrcClick} />
-
-        {/* Section 5: Little Things I Love About You */}
-        <LittleThingsSection onPhotoClick={handlePhotoSrcClick} />
-
-        {/* Section 6: The Little Envelope Surprise */}
-        <EnvelopeSection />
-
-        {/* Section 8: Our Little Forever */}
-        <ForeverSection onPhotoClick={handlePhotoSrcClick} />
-      </main>
-
-      {/* 6. Interactive Lightbox Modal */}
-      <Lightbox
-        photo={activePhoto}
-        photos={ALL_PHOTOS}
-        onClose={() => setActivePhoto(null)}
-        onNavigate={(photo) => setActivePhoto(photo)}
-      />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <ScrollToTopOnRouteChange />
+        <Routes>
+          <Route path="/" element={<EnvelopeIntroPage />} />
+          <Route path="/home" element={<HomePage />} />
+          <Route path="/our-story" element={<OurStoryPage />} />
+          <Route path="/memory-wall" element={<MemoryWallPage />} />
+          <Route path="/100-things" element={<ThingsILovePage />} />
+          <Route path="/letters" element={<LettersPage />} />
+          <Route path="/anniversaries" element={<AnniversaryArchivePage />} />
+          <Route path="/anniversaries/3-months" element={<ThreeMonthPage />} />
+          <Route path="/anniversaries/4-months" element={<FourMonthPage />} />
+          <Route path="*" element={<Navigate to="/home" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </MotionConfig>
   );
 };
 

@@ -37,12 +37,23 @@ export default {
           brown: '#8D746B',
           warm: '#A48E85',
           light: '#BAA79F',
+        },
+        // Vintage Film Diary Palette (Our Little Universe)
+        diary: {
+          paper: '#F3EBDD',
+          cream: '#FBF7F0',
+          sand: '#D9C6AA',
+          mocha: '#795847',
+          wine: '#6D3038',
+          ink: '#28221F',
         }
       },
       fontFamily: {
         serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+        diary: ['"Cormorant Garamond"', 'Georgia', 'serif'],
         handwriting: ['"Caveat"', '"Dancing Script"', 'cursive'],
         sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        body: ['"DM Sans"', 'system-ui', 'sans-serif'],
       },
       keyframes: {
         float: {
